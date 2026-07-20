@@ -36,3 +36,13 @@ def test_unknown_endpoint():
     response = client.get("/unknown")
 
     assert response.status_code == 404
+
+
+def test_version_endpoint():
+    client = app.test_client()
+
+    response = client.get("/api/version")
+    data = response.get_json()
+
+    assert response.status_code == 200
+    assert data["version"] == "1.0.0"

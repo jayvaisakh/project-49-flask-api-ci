@@ -32,5 +32,15 @@ def get_users():
     return jsonify(users)
 
 
+@app.route("/api/version", methods=["GET"])
+def version():
+    return jsonify(
+        {
+            "application": "project-49-api",
+            "version": "1.0.0",
+        }
+    )
+
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
